@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photos</title>
+
+  <style>
+    body{
+      margin:0;
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:#111;
+      font-family:Arial, sans-serif;
+      color:white;
+    }
+
+    .box{
+      width:320px;
+      padding:30px;
+      background:#1e1e1e;
+      border-radius:20px;
+      text-align:center;
+    }
+
+    input{
+      width:100%;
+      padding:15px;
+      margin-top:20px;
+      border:none;
+      border-radius:10px;
+      box-sizing:border-box;
+      font-size:16px;
+    }
+
+    button{
+      width:100%;
+      padding:15px;
+      margin-top:15px;
+      border:none;
+      border-radius:10px;
+      background:white;
+      color:black;
+      font-weight:bold;
+      cursor:pointer;
+      font-size:16px;
+    }
+
+    #error{
+      color:red;
+      margin-top:15px;
+      display:none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="box">
+    <h1>📸 Photos</h1>
+
+    <p>Entrez le mot de passe</p>
+
+    <input
+      type="password"
+      id="pwd"
+      placeholder="Mot de passe"
+    >
+
+    <button onclick="checkPassword()">
+      Accéder
+    </button>
+
+    <div id="error">
+      Mot de passe incorrect
+    </div>
+  </div>
+
+  <script>
+
+    const PASSWORD = "EVENT01";
+
+    const LINK = "https://e.pcloud.link/publink/show?code=kZ3murZLXLH4JA2BJ7iWED7EThrDyqTamv7";
+
+    function checkPassword(){
+
+      const value = document.getElementById("pwd").value;
+
+      if(value === PASSWORD){
+
+        window.location.href = LINK;
+
+      }else{
+
+        document.getElementById("error").style.display = "block";
+
+      }
+
+    }
+
+  </script>
+
+</body>
+</html>
